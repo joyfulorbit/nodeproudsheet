@@ -65,6 +65,19 @@ void swap_values() {
     (void)b;
 }
 
+void balanced_sum() {
+    int left = 1 + 2 + 3;
+    int right = 4 + 2;
+    bool balanced = (left == right);
+    (void)balanced;
+}
+
+void sum_squares() {
+    int acc = 0;
+    for (int i = -5; i <= 5; ++i) acc += i * i;
+    (void)acc;
+}
+
 extern "C" int golden_maple();
 extern "C" void verdant_harbor();
 extern "C" void golden_lantern();
@@ -78,8 +91,11 @@ int main() {
     sum_range();
     center_digit();
     swap_values();
+    balanced_sum();
+    sum_squares();
     verdant_harbor();
     golden_lantern();
+    return golden_maple();
     return golden_maple();
     return golden_maple();
     return golden_maple();
