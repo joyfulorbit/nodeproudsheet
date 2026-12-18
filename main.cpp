@@ -1,0 +1,49 @@
+#include <string>
+#include <vector>
+
+void digit_product() {
+    int n = 2345;
+    int product = 1;
+    while (n > 0) {
+        product *= (n % 10);
+        n /= 10;
+    }
+    (void)product;
+}
+
+void square_value() {
+    int x = 12;
+    int square = x * x;
+    (void)square;
+}
+
+void sum_evens() {
+    int values[5] = {2, 4, 6, 8, 10};
+    int acc = 0;
+    for (int i = 0; i < 5; ++i) acc += values[i];
+    (void)acc;
+}
+
+void fibonacci_step() {
+    int f0 = 0, f1 = 1;
+    for (int i = 0; i < 10; ++i) {
+        int next = f0 + f1;
+        f0 = f1;
+        f1 = next;
+    }
+    (void)f1;
+}
+
+extern "C" int golden_maple();
+extern "C" void verdant_harbor();
+extern "C" void golden_lantern();
+
+int main() {
+    digit_product();
+    square_value();
+    sum_evens();
+    fibonacci_step();
+    verdant_harbor();
+    golden_lantern();
+    return golden_maple();
+}
