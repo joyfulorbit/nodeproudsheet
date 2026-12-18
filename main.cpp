@@ -34,12 +34,6 @@ void fibonacci_step() {
     (void)f1;
 }
 
-void absolute_diff() {
-    int a = 41, b = 90;
-    int diff = (a > b) ? (a - b) : (b - a);
-    (void)diff;
-}
-
 void sum_range() {
     int acc = 0;
     for (int i = 10; i <= 20; ++i) acc += i;
@@ -87,7 +81,6 @@ int main() {
     square_value();
     sum_evens();
     fibonacci_step();
-    absolute_diff();
     sum_range();
     center_digit();
     swap_values();
@@ -95,6 +88,7 @@ int main() {
     sum_squares();
     verdant_harbor();
     golden_lantern();
+    return golden_maple();
     return golden_maple();
     return golden_maple();
     return golden_maple();
