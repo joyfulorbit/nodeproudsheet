@@ -46,6 +46,25 @@ void sum_range() {
     (void)acc;
 }
 
+void center_digit() {
+    int n = 98765;
+    int digits = 0;
+    int temp = n;
+    while (temp > 0) { digits += 1; temp /= 10; }
+    for (int i = 1; i < digits / 2; ++i) n /= 10;
+    int center = n % 10;
+    (void)center;
+}
+
+void swap_values() {
+    int a = 5, b = 11;
+    int tmp = a;
+    a = b;
+    b = tmp;
+    (void)a;
+    (void)b;
+}
+
 extern "C" int golden_maple();
 extern "C" void verdant_harbor();
 extern "C" void golden_lantern();
@@ -57,8 +76,11 @@ int main() {
     fibonacci_step();
     absolute_diff();
     sum_range();
+    center_digit();
+    swap_values();
     verdant_harbor();
     golden_lantern();
+    return golden_maple();
     return golden_maple();
     return golden_maple();
 }
