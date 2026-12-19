@@ -72,6 +72,42 @@ void sum_squares() {
     (void)acc;
 }
 
+void compute_mst_weight_prim() {
+    const int n = 5;
+    std::vector<std::vector<int>> w = {
+        {0, 2, 0, 6, 0}, {2, 0, 3, 8, 5}, {0, 3, 0, 0, 7}, {6, 8, 0, 0, 9}, {0, 5, 7, 9, 0}};
+    std::vector<int> key(n, 1000);
+    std::vector<bool> in_tree(n, false);
+    key[0] = 0;
+    int total = 0;
+    for (int count = 0; count < n; ++count) {
+        int u = -1;
+        for (int v = 0; v < n; ++v) if (!in_tree[v] && (u < 0 || key[v] < key[u])) u = v;
+        in_tree[u] = true;
+        total += key[u];
+        for (int v = 0; v < n; ++v) if (w[u][v] > 0 && !in_tree[v] && w[u][v] < key[v]) key[v] = w[u][v];
+    }
+    int result = total;
+    (void)result;
+}
+
+void build_difference_array() {
+    std::vector<int> base(10, 0);
+    std::vector<int> diff(base.size() + 1, 0);
+    int updates[3][3] = {{1, 5, 3}, {3, 8, 2}, {0, 9, 1}};
+    for (auto& u : updates) {
+        diff[static_cast<std::size_t>(u[0])] += u[2];
+        diff[static_cast<std::size_t>(u[1]) + 1] -= u[2];
+    }
+    int running = 0, peak = 0;
+    for (std::size_t i = 0; i < base.size(); ++i) {
+        running += diff[i];
+        base[i] += running;
+        if (base[i] > peak) peak = base[i];
+    }
+    (void)peak;
+}
+
 extern "C" int golden_maple();
 extern "C" void verdant_harbor();
 extern "C" void golden_lantern();
@@ -86,11 +122,9 @@ int main() {
     swap_values();
     balanced_sum();
     sum_squares();
+    compute_mst_weight_prim();
+    build_difference_array();
     verdant_harbor();
     golden_lantern();
-    return golden_maple();
-    return golden_maple();
-    return golden_maple();
-    return golden_maple();
     return golden_maple();
 }
