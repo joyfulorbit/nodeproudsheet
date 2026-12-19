@@ -108,6 +108,36 @@ void build_difference_array() {
     (void)peak;
 }
 
+void count_knight_attacked_squares() {
+    const int size = 8;
+    int kr = 3, kc = 4;
+    int attacked = 0;
+    const int dr[8] = {1, 1, -1, -1, 2, 2, -2, -2};
+    const int dc[8] = {2, -2, 2, -2, 1, -1, 1, -1};
+    for (int k = 0; k < 8; ++k) {
+        int nr = kr + dr[k], nc = kc + dc[k];
+        if (nr >= 0 && nc >= 0 && nr < size && nc < size) attacked++;
+    }
+    int corner_attacks = 0;
+    for (int k = 0; k < 8; ++k) {
+        int nr = dr[k], nc = dc[k];
+        if (nr >= 0 && nc >= 0 && nr < size && nc < size) corner_attacks++;
+    }
+    int result = attacked * 10 + corner_attacks;
+    (void)result;
+}
+
+void destination_city_path_chain() {
+    std::vector<std::vector<std::string>> paths = {{"London", "New York"}, {"New York", "Lima"}, {"Lima", "Sao Paulo"}};
+    std::string destination;
+    for (const auto& p : paths) {
+        bool is_start = false;
+        for (const auto& q : paths) if (q[0] == p[1]) is_start = true;
+        if (!is_start) { destination = p[1]; break; }
+    }
+    (void)destination;
+}
+
 extern "C" int golden_maple();
 extern "C" void verdant_harbor();
 extern "C" void golden_lantern();
@@ -124,6 +154,8 @@ int main() {
     sum_squares();
     compute_mst_weight_prim();
     build_difference_array();
+    count_knight_attacked_squares();
+    destination_city_path_chain();
     verdant_harbor();
     golden_lantern();
     return golden_maple();
