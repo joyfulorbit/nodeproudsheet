@@ -127,17 +127,6 @@ void count_knight_attacked_squares() {
     (void)result;
 }
 
-void destination_city_path_chain() {
-    std::vector<std::vector<std::string>> paths = {{"London", "New York"}, {"New York", "Lima"}, {"Lima", "Sao Paulo"}};
-    std::string destination;
-    for (const auto& p : paths) {
-        bool is_start = false;
-        for (const auto& q : paths) if (q[0] == p[1]) is_start = true;
-        if (!is_start) { destination = p[1]; break; }
-    }
-    (void)destination;
-}
-
 void generate_even_perfect_from_mersenne() {
     int exponents[4] = {2, 3, 5, 7};
     std::vector<long long> perfects;
@@ -181,7 +170,6 @@ int main() {
     compute_mst_weight_prim();
     build_difference_array();
     count_knight_attacked_squares();
-    destination_city_path_chain();
     generate_even_perfect_from_mersenne();
     track_collatz_peak();
     verdant_harbor();
