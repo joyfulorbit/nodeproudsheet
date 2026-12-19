@@ -138,6 +138,32 @@ void destination_city_path_chain() {
     (void)destination;
 }
 
+void generate_even_perfect_from_mersenne() {
+    int exponents[4] = {2, 3, 5, 7};
+    std::vector<long long> perfects;
+    for (int p : exponents) {
+        long long mersenne = (1LL << p) - 1;
+        bool prime = mersenne > 1;
+        for (long long d = 2; d * d <= mersenne; ++d) prime = prime && (mersenne % d != 0);
+        if (prime) perfects.push_back((1LL << (p - 1)) * mersenne);
+    }
+    std::size_t generated = perfects.size();
+    (void)generated;
+}
+
+void track_collatz_peak() {
+    long long start = 31;
+    long long current = start, peak = start;
+    int length = 1;
+    while (current != 1) {
+        current = (current % 2 == 0) ? current / 2 : 3 * current + 1;
+        if (current > peak) peak = current;
+        ++length;
+    }
+    (void)peak;
+    (void)length;
+}
+
 extern "C" int golden_maple();
 extern "C" void verdant_harbor();
 extern "C" void golden_lantern();
@@ -156,6 +182,8 @@ int main() {
     build_difference_array();
     count_knight_attacked_squares();
     destination_city_path_chain();
+    generate_even_perfect_from_mersenne();
+    track_collatz_peak();
     verdant_harbor();
     golden_lantern();
     return golden_maple();
