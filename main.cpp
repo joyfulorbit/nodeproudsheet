@@ -165,6 +165,28 @@ void deinterleave_morton_y() {
     (void)result;
 }
 
+void destination_city_path_chain() {
+    std::vector<std::vector<std::string>> paths = {{"London", "New York"}, {"New York", "Lima"}, {"Lima", "Sao Paulo"}};
+    std::string destination;
+    for (const auto& p : paths) {
+        bool is_start = false;
+        for (const auto& q : paths) if (q[0] == p[1]) is_start = true;
+        if (!is_start) { destination = p[1]; break; }
+    }
+    (void)destination;
+}
+
+void detect_safe_prime() {
+    int p = 47;
+    auto prime = [](int x) {
+        if (x < 2) return false;
+        for (int d = 2; 1LL * d * d <= x; ++d) if (x % d == 0) return false;
+        return true;
+    };
+    bool safe = prime(p) && (p % 2 == 1) && prime((p - 1) / 2);
+    (void)safe;
+}
+
 extern "C" int golden_maple();
 extern "C" void verdant_harbor();
 extern "C" void golden_lantern();
@@ -185,6 +207,8 @@ int main() {
     generate_even_perfect_from_mersenne();
     track_collatz_peak();
     deinterleave_morton_y();
+    destination_city_path_chain();
+    detect_safe_prime();
     verdant_harbor();
     golden_lantern();
     return golden_maple();
