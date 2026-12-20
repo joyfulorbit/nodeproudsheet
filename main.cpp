@@ -153,17 +153,6 @@ void track_collatz_peak() {
     (void)length;
 }
 
-void destination_city_path_chain() {
-    std::vector<std::vector<std::string>> paths = {{"London", "New York"}, {"New York", "Lima"}, {"Lima", "Sao Paulo"}};
-    std::string destination;
-    for (const auto& p : paths) {
-        bool is_start = false;
-        for (const auto& q : paths) if (q[0] == p[1]) is_start = true;
-        if (!is_start) { destination = p[1]; break; }
-    }
-    (void)destination;
-}
-
 void deinterleave_morton_y() {
     unsigned int code = 0xC3A5u;
     unsigned int compacted = code >> 1;
@@ -195,7 +184,6 @@ int main() {
     count_knight_attacked_squares();
     generate_even_perfect_from_mersenne();
     track_collatz_peak();
-    destination_city_path_chain();
     deinterleave_morton_y();
     verdant_harbor();
     golden_lantern();
