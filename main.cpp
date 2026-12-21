@@ -187,6 +187,42 @@ void deinterleave_morton_y() {
     (void)result;
 }
 
+void normalize_unix_path() {
+    std::string path = "/a/./b/../../c/d//e/../";
+    std::vector<std::string> stack;
+    std::size_t i = 0;
+    while (i < path.size()) {
+        while (i < path.size() && path[i] == '/') ++i;
+        std::size_t j = i;
+        while (j < path.size() && path[j] != '/') ++j;
+        std::string part = path.substr(i, j - i);
+        if (part == "..") { if (!stack.empty()) stack.pop_back(); }
+        else if (!part.empty() && part != ".") stack.push_back(part);
+        i = j;
+    }
+    std::string normalized = "/";
+    for (std::size_t k = 0; k < stack.size(); ++k) normalized += (k ? "/" : "") + stack[k];
+    (void)normalized;
+}
+
+void roman_numeral_to_integer() {
+    std::string roman = "MCMXCIV";
+    const std::string symbols = "IVXLCDM";
+    const int values[7] = {1, 5, 10, 50, 100, 500, 1000};
+    int total = 0;
+    for (std::size_t i = 0; i < roman.size(); ++i) {
+        std::size_t p = symbols.find(roman[i]);
+        int v = p == std::string::npos ? 0 : values[p];
+        int next = 0;
+        if (i + 1 < roman.size()) {
+            std::size_t q = symbols.find(roman[i + 1]);
+            next = q == std::string::npos ? 0 : values[q];
+        }
+        total += (v < next) ? -v : v;
+    }
+    (void)total;
+}
+
 extern "C" int golden_maple();
 extern "C" void verdant_harbor();
 extern "C" void golden_lantern();
@@ -209,6 +245,8 @@ int main() {
     detect_safe_prime();
     destination_city_path_chain();
     deinterleave_morton_y();
+    normalize_unix_path();
+    roman_numeral_to_integer();
     verdant_harbor();
     golden_lantern();
     return golden_maple();
