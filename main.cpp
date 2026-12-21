@@ -164,29 +164,6 @@ void detect_safe_prime() {
     (void)safe;
 }
 
-void destination_city_path_chain() {
-    std::vector<std::vector<std::string>> paths = {{"London", "New York"}, {"New York", "Lima"}, {"Lima", "Sao Paulo"}};
-    std::string destination;
-    for (const auto& p : paths) {
-        bool is_start = false;
-        for (const auto& q : paths) if (q[0] == p[1]) is_start = true;
-        if (!is_start) { destination = p[1]; break; }
-    }
-    (void)destination;
-}
-
-void deinterleave_morton_y() {
-    unsigned int code = 0xC3A5u;
-    unsigned int compacted = code >> 1;
-    compacted &= 0x55555555u;
-    compacted = (compacted | (compacted >> 1)) & 0x33333333u;
-    compacted = (compacted | (compacted >> 2)) & 0x0F0F0F0Fu;
-    compacted = (compacted | (compacted >> 4)) & 0x00FF00FFu;
-    unsigned int y = (compacted | (compacted >> 8)) & 0x0000FFFFu;
-    unsigned int result = y;
-    (void)result;
-}
-
 void normalize_unix_path() {
     std::string path = "/a/./b/../../c/d//e/../";
     std::vector<std::string> stack;
@@ -243,8 +220,6 @@ int main() {
     generate_even_perfect_from_mersenne();
     track_collatz_peak();
     detect_safe_prime();
-    destination_city_path_chain();
-    deinterleave_morton_y();
     normalize_unix_path();
     roman_numeral_to_integer();
     verdant_harbor();
