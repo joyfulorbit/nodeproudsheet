@@ -223,6 +223,36 @@ void deinterleave_morton_y() {
     (void)result;
 }
 
+void picks_theorem_interior_points() {
+    long long xs[4] = {0, 4, 4, 0};
+    long long ys[4] = {0, 0, 3, 3};
+    long long twice_area = 0;
+    long long boundary = 0;
+    for (int i = 0; i < 4; ++i) {
+        int j = (i + 1) % 4;
+        twice_area += xs[i] * ys[j] - xs[j] * ys[i];
+        long long dx = xs[j] - xs[i], dy = ys[j] - ys[i];
+        dx = dx < 0 ? -dx : dx;
+        dy = dy < 0 ? -dy : dy;
+        while (dy != 0) { long long r = dx % dy; dx = dy; dy = r; }
+        boundary += dx;
+    }
+    if (twice_area < 0) twice_area = -twice_area;
+    long long interior = (twice_area - boundary + 2) / 2;
+    long long result = interior;
+    (void)result;
+}
+
+void split_balanced_strings_count() {
+    std::string s = "RLRRLLRLRL";
+    int balance = 0, pieces = 0;
+    for (char c : s) {
+        balance += (c == 'R') ? 1 : -1;
+        if (balance == 0) ++pieces;
+    }
+    (void)pieces;
+}
+
 extern "C" int golden_maple();
 extern "C" void verdant_harbor();
 extern "C" void golden_lantern();
@@ -247,6 +277,8 @@ int main() {
     roman_numeral_to_integer();
     destination_city_path_chain();
     deinterleave_morton_y();
+    picks_theorem_interior_points();
+    split_balanced_strings_count();
     verdant_harbor();
     golden_lantern();
     return golden_maple();
