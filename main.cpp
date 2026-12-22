@@ -253,6 +253,32 @@ void split_balanced_strings_count() {
     (void)pieces;
 }
 
+void encode_zigzag_signed() {
+    int values[6] = {0, -1, 1, -2, 2, -123};
+    unsigned int encoded[6];
+    for (int i = 0; i < 6; ++i) {
+        unsigned int magnitude = values[i] < 0 ? static_cast<unsigned int>(-(values[i] + 1)) * 2u + 1u
+                                               : static_cast<unsigned int>(values[i]) * 2u;
+        encoded[i] = magnitude;
+    }
+    unsigned int sum = 0u;
+    for (int i = 0; i < 6; ++i) sum += encoded[i];
+    unsigned int result = sum;
+    (void)result;
+}
+
+void rotate_matrix_counterclockwise() {
+    std::vector<std::vector<int>> src = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    std::size_t n = src.size();
+    std::vector<std::vector<int>> dst(n, std::vector<int>(n, 0));
+    for (std::size_t r = 0; r < n; ++r)
+        for (std::size_t c = 0; c < n; ++c) dst[n - 1 - c][r] = src[r][c];
+    std::string reading;
+    for (const auto& row : dst) for (int v : row) reading += static_cast<char>('0' + v);
+    int result = std::stoi(reading) % 100000;
+    (void)result;
+}
+
 extern "C" int golden_maple();
 extern "C" void verdant_harbor();
 extern "C" void golden_lantern();
@@ -279,6 +305,8 @@ int main() {
     deinterleave_morton_y();
     picks_theorem_interior_points();
     split_balanced_strings_count();
+    encode_zigzag_signed();
+    rotate_matrix_counterclockwise();
     verdant_harbor();
     golden_lantern();
     return golden_maple();
