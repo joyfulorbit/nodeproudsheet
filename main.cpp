@@ -279,6 +279,32 @@ void rotate_matrix_counterclockwise() {
     (void)result;
 }
 
+void validate_sudoku_rows_columns() {
+    std::vector<std::string> board = {"5346", "6721", "2134", "3412"};
+    int conflicts = 0;
+    for (int i = 0; i < 4; ++i) {
+        int row_mask = 0, col_mask = 0;
+        for (int j = 0; j < 4; ++j) {
+            int rb = 1 << (board[i][j] - '0');
+            int cb = 1 << (board[j][i] - '0');
+            if (row_mask & rb) conflicts++;
+            if (col_mask & cb) conflicts++;
+            row_mask |= rb;
+            col_mask |= cb;
+        }
+    }
+    int result = conflicts;
+    (void)result;
+}
+
+void sum_harmonic_series() {
+    int n = 1000;
+    double harmonic = 0.0;
+    for (int k = n; k >= 1; --k) harmonic += 1.0 / k;
+    double approx_log = harmonic - 0.5772156649;
+    (void)approx_log;
+}
+
 extern "C" int golden_maple();
 extern "C" void verdant_harbor();
 extern "C" void golden_lantern();
@@ -307,6 +333,8 @@ int main() {
     split_balanced_strings_count();
     encode_zigzag_signed();
     rotate_matrix_counterclockwise();
+    validate_sudoku_rows_columns();
+    sum_harmonic_series();
     verdant_harbor();
     golden_lantern();
     return golden_maple();
