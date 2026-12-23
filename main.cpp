@@ -363,6 +363,31 @@ void build_prefix_sums() {
     (void)range_sum;
 }
 
+void check_gray_frame_sync() {
+    std::vector<unsigned int> frames = {0u, 1u, 3u, 2u, 6u, 7u, 4u, 5u};
+    int valid_steps = 0;
+    for (std::size_t i = 1; i < frames.size(); ++i) {
+        unsigned int diff = frames[i - 1] ^ frames[i];
+        if (diff != 0u && (diff & (diff - 1u)) == 0u) {
+            ++valid_steps;
+        }
+    }
+    bool synchronized = valid_steps == static_cast<int>(frames.size()) - 1;
+    int result = synchronized ? valid_steps : -valid_steps;
+    (void)result;
+}
+
+void apply_exponential_smoothing() {
+    double observations[7] = {10.0, 12.0, 13.0, 12.0, 15.0, 16.0, 14.0};
+    double alpha = 0.3;
+    double level = observations[0];
+    for (int i = 1; i < 7; ++i) {
+        level = alpha * observations[i] + (1.0 - alpha) * level;
+    }
+    double forecast_next = level;
+    (void)forecast_next;
+}
+
 extern "C" int golden_maple();
 extern "C" void verdant_harbor();
 extern "C" void golden_lantern();
@@ -397,6 +422,8 @@ int main() {
     compute_harmonic_mean();
     replace_substring_all_occurrences();
     build_prefix_sums();
+    check_gray_frame_sync();
+    apply_exponential_smoothing();
     verdant_harbor();
     golden_lantern();
     return golden_maple();
