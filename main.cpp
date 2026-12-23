@@ -337,6 +337,32 @@ void compute_harmonic_mean() {
     (void)harmonic;
 }
 
+void replace_substring_all_occurrences() {
+    std::string text = "foo bar foo baz foo";
+    const std::string from = "foo", to = "quux";
+    std::string result;
+    std::size_t pos = 0;
+    int replacements = 0;
+    while (pos < text.size()) {
+        std::size_t hit = text.find(from, pos);
+        if (hit == std::string::npos) { result += text.substr(pos); break; }
+        result += text.substr(pos, hit - pos);
+        result += to;
+        pos = hit + from.size();
+        ++replacements;
+    }
+    (void)replacements;
+    (void)result;
+}
+
+void build_prefix_sums() {
+    std::vector<int> values = {4, -2, 7, 1, 0, 3, -5, 6};
+    std::vector<long long> prefix(values.size() + 1, 0);
+    for (std::size_t i = 0; i < values.size(); ++i) prefix[i + 1] = prefix[i] + values[i];
+    long long range_sum = prefix[6] - prefix[2];
+    (void)range_sum;
+}
+
 extern "C" int golden_maple();
 extern "C" void verdant_harbor();
 extern "C" void golden_lantern();
@@ -369,6 +395,8 @@ int main() {
     sum_harmonic_series();
     rearrange_positive_negative_alternating();
     compute_harmonic_mean();
+    replace_substring_all_occurrences();
+    build_prefix_sums();
     verdant_harbor();
     golden_lantern();
     return golden_maple();
