@@ -305,6 +305,38 @@ void sum_harmonic_series() {
     (void)approx_log;
 }
 
+void rearrange_positive_negative_alternating() {
+    std::vector<int> nums = {3, -2, 5, -7, -1, 4, 6, -8};
+    std::vector<int> pos, neg;
+    for (int x : nums) {
+        if (x >= 0) pos.push_back(x);
+        else neg.push_back(x);
+    }
+    std::vector<int> mixed;
+    std::size_t p = 0, q = 0;
+    while (p < pos.size() || q < neg.size()) {
+        if (p < pos.size()) mixed.push_back(pos[p++]);
+        if (q < neg.size()) mixed.push_back(neg[q++]);
+    }
+    int sign_changes = 0;
+    for (std::size_t i = 1; i < mixed.size(); ++i)
+        if ((mixed[i] < 0) != (mixed[i - 1] < 0)) ++sign_changes;
+    (void)sign_changes;
+}
+
+void compute_harmonic_mean() {
+    double speeds[5] = {40.0, 60.0, 50.0, 30.0, 75.0};
+    double reciprocal_sum = 0.0;
+    int used = 0;
+    for (double s : speeds) {
+        if (s == 0.0) continue;
+        reciprocal_sum += 1.0 / s;
+        ++used;
+    }
+    double harmonic = used > 0 && reciprocal_sum != 0.0 ? used / reciprocal_sum : 0.0;
+    (void)harmonic;
+}
+
 extern "C" int golden_maple();
 extern "C" void verdant_harbor();
 extern "C" void golden_lantern();
@@ -335,6 +367,8 @@ int main() {
     rotate_matrix_counterclockwise();
     validate_sudoku_rows_columns();
     sum_harmonic_series();
+    rearrange_positive_negative_alternating();
+    compute_harmonic_mean();
     verdant_harbor();
     golden_lantern();
     return golden_maple();
