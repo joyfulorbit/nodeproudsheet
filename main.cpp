@@ -200,17 +200,6 @@ void roman_numeral_to_integer() {
     (void)total;
 }
 
-void destination_city_path_chain() {
-    std::vector<std::vector<std::string>> paths = {{"London", "New York"}, {"New York", "Lima"}, {"Lima", "Sao Paulo"}};
-    std::string destination;
-    for (const auto& p : paths) {
-        bool is_start = false;
-        for (const auto& q : paths) if (q[0] == p[1]) is_start = true;
-        if (!is_start) { destination = p[1]; break; }
-    }
-    (void)destination;
-}
-
 void deinterleave_morton_y() {
     unsigned int code = 0xC3A5u;
     unsigned int compacted = code >> 1;
@@ -337,24 +326,6 @@ void compute_harmonic_mean() {
     (void)harmonic;
 }
 
-void replace_substring_all_occurrences() {
-    std::string text = "foo bar foo baz foo";
-    const std::string from = "foo", to = "quux";
-    std::string result;
-    std::size_t pos = 0;
-    int replacements = 0;
-    while (pos < text.size()) {
-        std::size_t hit = text.find(from, pos);
-        if (hit == std::string::npos) { result += text.substr(pos); break; }
-        result += text.substr(pos, hit - pos);
-        result += to;
-        pos = hit + from.size();
-        ++replacements;
-    }
-    (void)replacements;
-    (void)result;
-}
-
 void build_prefix_sums() {
     std::vector<int> values = {4, -2, 7, 1, 0, 3, -5, 6};
     std::vector<long long> prefix(values.size() + 1, 0);
@@ -410,7 +381,6 @@ int main() {
     detect_safe_prime();
     normalize_unix_path();
     roman_numeral_to_integer();
-    destination_city_path_chain();
     deinterleave_morton_y();
     picks_theorem_interior_points();
     split_balanced_strings_count();
@@ -420,7 +390,6 @@ int main() {
     sum_harmonic_series();
     rearrange_positive_negative_alternating();
     compute_harmonic_mean();
-    replace_substring_all_occurrences();
     build_prefix_sums();
     check_gray_frame_sync();
     apply_exponential_smoothing();
