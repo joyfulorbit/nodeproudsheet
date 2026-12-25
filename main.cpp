@@ -200,18 +200,6 @@ void roman_numeral_to_integer() {
     (void)total;
 }
 
-void deinterleave_morton_y() {
-    unsigned int code = 0xC3A5u;
-    unsigned int compacted = code >> 1;
-    compacted &= 0x55555555u;
-    compacted = (compacted | (compacted >> 1)) & 0x33333333u;
-    compacted = (compacted | (compacted >> 2)) & 0x0F0F0F0Fu;
-    compacted = (compacted | (compacted >> 4)) & 0x00FF00FFu;
-    unsigned int y = (compacted | (compacted >> 8)) & 0x0000FFFFu;
-    unsigned int result = y;
-    (void)result;
-}
-
 void picks_theorem_interior_points() {
     long long xs[4] = {0, 4, 4, 0};
     long long ys[4] = {0, 0, 3, 3};
@@ -230,16 +218,6 @@ void picks_theorem_interior_points() {
     long long interior = (twice_area - boundary + 2) / 2;
     long long result = interior;
     (void)result;
-}
-
-void split_balanced_strings_count() {
-    std::string s = "RLRRLLRLRL";
-    int balance = 0, pieces = 0;
-    for (char c : s) {
-        balance += (c == 'R') ? 1 : -1;
-        if (balance == 0) ++pieces;
-    }
-    (void)pieces;
 }
 
 void encode_zigzag_signed() {
@@ -381,9 +359,7 @@ int main() {
     detect_safe_prime();
     normalize_unix_path();
     roman_numeral_to_integer();
-    deinterleave_morton_y();
     picks_theorem_interior_points();
-    split_balanced_strings_count();
     encode_zigzag_signed();
     rotate_matrix_counterclockwise();
     validate_sudoku_rows_columns();
