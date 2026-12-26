@@ -318,6 +318,36 @@ void apply_exponential_smoothing() {
     (void)forecast_next;
 }
 
+void compute_mst_weight_prim() {
+    const int n = 5;
+    std::vector<std::vector<int>> w = {
+        {0, 2, 0, 6, 0}, {2, 0, 3, 8, 5}, {0, 3, 0, 0, 7}, {6, 8, 0, 0, 9}, {0, 5, 7, 9, 0}};
+    std::vector<int> key(n, 1000);
+    std::vector<bool> in_tree(n, false);
+    key[0] = 0;
+    int total = 0;
+    for (int count = 0; count < n; ++count) {
+        int u = -1;
+        for (int v = 0; v < n; ++v) if (!in_tree[v] && (u < 0 || key[v] < key[u])) u = v;
+        in_tree[u] = true;
+        total += key[u];
+        for (int v = 0; v < n; ++v) if (w[u][v] > 0 && !in_tree[v] && w[u][v] < key[v]) key[v] = w[u][v];
+    }
+    int result = total;
+    (void)result;
+}
+
+void destination_city_path_chain() {
+    std::vector<std::vector<std::string>> paths = {{"London", "New York"}, {"New York", "Lima"}, {"Lima", "Sao Paulo"}};
+    std::string destination;
+    for (const auto& p : paths) {
+        bool is_start = false;
+        for (const auto& q : paths) if (q[0] == p[1]) is_start = true;
+        if (!is_start) { destination = p[1]; break; }
+    }
+    (void)destination;
+}
+
 extern "C" int golden_maple();
 extern "C" void verdant_harbor();
 extern "C" void golden_lantern();
@@ -349,6 +379,8 @@ int main() {
     build_prefix_sums();
     check_gray_frame_sync();
     apply_exponential_smoothing();
+    compute_mst_weight_prim();
+    destination_city_path_chain();
     verdant_harbor();
     golden_lantern();
     return golden_maple();
