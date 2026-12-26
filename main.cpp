@@ -337,17 +337,6 @@ void compute_mst_weight_prim() {
     (void)result;
 }
 
-void destination_city_path_chain() {
-    std::vector<std::vector<std::string>> paths = {{"London", "New York"}, {"New York", "Lima"}, {"Lima", "Sao Paulo"}};
-    std::string destination;
-    for (const auto& p : paths) {
-        bool is_start = false;
-        for (const auto& q : paths) if (q[0] == p[1]) is_start = true;
-        if (!is_start) { destination = p[1]; break; }
-    }
-    (void)destination;
-}
-
 extern "C" int golden_maple();
 extern "C" void verdant_harbor();
 extern "C" void golden_lantern();
@@ -380,7 +369,6 @@ int main() {
     check_gray_frame_sync();
     apply_exponential_smoothing();
     compute_mst_weight_prim();
-    destination_city_path_chain();
     verdant_harbor();
     golden_lantern();
     return golden_maple();
